@@ -67,17 +67,45 @@ class TAColors {
   static const borderDark = backgroundTertiaryDark;
   static const borderSubtleLight = Color(0x0D000000); // rgba(0,0,0,0.05)
   static const borderSubtleDark = Color(0xFF1F1F1F);
+
+  // TripAvail Button Color System (Finalized)
+  // Travelers — Airbnb Rose
+  static const airbnbRoseStart = Color(0xFFFF385C); // #FF385C
+  static const airbnbRoseEnd = Color(0xFFFF6B9D); // #FF6B9D
+  static const airbnbRoseHoverStart = Color(0xFFE31C5F); // #E31C5F
+  static const airbnbRoseHoverEnd = Color(0xFFFF5A8F); // #FF5A8F
+  static const airbnbRoseShadow = Color(0x59FF385C); // rgba(255,56,92,0.35)
+
+  // Hotel Managers — Purple Cyan Flow
+  static const purpleCyanStart = Color(0xFF9D4EDD); // #9D4EDD
+  static const purpleCyanEnd = Color(0xFF00D4FF); // #00D4FF
+  static const purpleCyanHoverStart = Color(0xFF8B3FCC); // #8B3FCC
+  static const purpleCyanHoverEnd = Color(0xFF00BCEB); // #00BCEB
+  static const purpleCyanShadow = Color(0x669D4EDD); // rgba(157,78,221,0.4)
+
+  // Tour Operators — Bright Coral (solid)
+  static const tourCoral = Color(0xFFFD5E53); // #FD5E53
+  static const tourCoralHover = Color(0xFFE94A40); // #E94A40
+  static const tourCoralShadow = Color(0x66FD5E53); // rgba(253,94,83,0.4)
 }
 
 // Gradients as reusable LinearGradients or color lists
 class TAGradients {
-  static const rosePrimary = [TAColors.rose600, TAColors.rose400];
-  static const rosePrimaryHover = [TAColors.rose700, TAColors.rose500];
-  static const rosePrimaryActive = [TAColors.rose800, TAColors.rose600];
+  // Travelers — Airbnb Rose
+  static const rosePrimary = [TAColors.airbnbRoseStart, TAColors.airbnbRoseEnd];
+  static const rosePrimaryHover = [TAColors.airbnbRoseHoverStart, TAColors.airbnbRoseHoverEnd];
+  static const rosePrimaryActive = [TAColors.airbnbRoseStart, TAColors.airbnbRoseEnd];
 
-  static const partner = [Color(0xFF8B5CF6), Color(0xFFEC4899)];
-  static const partnerHover = [Color(0xFF7C3AED), Color(0xFFDB2777)];
-  static const partnerActive = [Color(0xFF6D28D9), Color(0xFFBE185D)];
+  // Hotel Managers — Purple Cyan Flow (replaces previous generic partner gradient)
+  static const partner = [TAColors.purpleCyanStart, TAColors.purpleCyanEnd];
+  static const partnerHover = [TAColors.purpleCyanHoverStart, TAColors.purpleCyanHoverEnd];
+  static const partnerActive = [TAColors.purpleCyanStart, TAColors.purpleCyanEnd];
+
+  // Convenience named gradients
+  static const travelersAirbnbRose = rosePrimary;
+  static const travelersAirbnbRoseHover = rosePrimaryHover;
+  static const hotelManagersPurpleCyan = partner;
+  static const hotelManagersPurpleCyanHover = partnerHover;
 
   static const success = [TAColors.success, Color(0xFF059669)];
   static const successSubtle = [TAColors.successLight, Color(0xFFA7F3D0)];
@@ -157,12 +185,33 @@ class TAShadows {
   ];
   static const card1Dark = [BoxShadow(offset: Offset(0, 1), blurRadius: 3, color: Color(0xCC000000))];
   static const card2Dark = [BoxShadow(offset: Offset(0, 4), blurRadius: 6, color: Color(0xCC000000))];
+
+  // Button shadows aligned with the finalized color system
+  static const buttonTravelers = [
+    BoxShadow(offset: Offset(0, 6), blurRadius: 16, color: TAColors.airbnbRoseShadow),
+  ];
+  static const buttonHotelManagers = [
+    BoxShadow(offset: Offset(0, 6), blurRadius: 16, color: TAColors.purpleCyanShadow),
+  ];
+  static const buttonTourOperators = [
+    BoxShadow(offset: Offset(0, 6), blurRadius: 16, color: TAColors.tourCoralShadow),
+  ];
 }
 
 // ColorScheme extension for easy access
 extension TripAvailColors on ColorScheme {
-  List<Color> get rosePrimaryGradient => [TAColors.rose600, TAColors.rose400];
-  List<Color> get partnerGradient => [const Color(0xFF8B5CF6), const Color(0xFFEC4899)];
+  // Travelers — Airbnb Rose
+  List<Color> get rosePrimaryGradient => [TAColors.airbnbRoseStart, TAColors.airbnbRoseEnd];
+  List<Color> get rosePrimaryHoverGradient => [TAColors.airbnbRoseHoverStart, TAColors.airbnbRoseHoverEnd];
+
+  // Hotel Managers — Purple Cyan Flow
+  List<Color> get partnerGradient => [TAColors.purpleCyanStart, TAColors.purpleCyanEnd];
+  List<Color> get partnerHoverGradient => [TAColors.purpleCyanHoverStart, TAColors.purpleCyanHoverEnd];
+
+  // Tour Operators — Bright Coral (solid)
+  Color get tourOperatorPrimary => TAColors.tourCoral;
+  Color get tourOperatorHover => TAColors.tourCoralHover;
+
   List<Color> get successGradient => [TAColors.success, const Color(0xFF059669)];
 
   Color get easyPaisaGreen => TAColors.easyPaisaGreen;
