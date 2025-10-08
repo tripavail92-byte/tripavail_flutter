@@ -1,5 +1,7 @@
 # TripAvail Flutter
 
+[![CI](https://github.com/tripavail92-byte/tripavail_flutter/actions/workflows/ci.yml/badge.svg)](https://github.com/tripavail92-byte/tripavail_flutter/actions/workflows/ci.yml)
+
 This is the fresh TripAvail Flutter app. The initial route opens the Traveler Profile at `/profile`.
 
 ## Quick start
