@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../../../app/theme/design_tokens.dart';
+import 'package:go_router/go_router.dart';
 import 'package:tripavail_flutter/shared/widgets/buttons/ta_button.dart';
 
 class HotelManagerDashboardPage extends StatelessWidget {
@@ -36,14 +37,14 @@ class HotelManagerDashboardPage extends StatelessWidget {
             children: [
               Expanded(
                 child: TAButtons.hotelManager(
-                  onPressed: () => Navigator.of(context).pushNamed('/partner/hotel/list-hotel'),
+                  onPressed: () => context.go('/partner/hotel/list-hotel'),
                   child: const Text('List your hotel'),
                 ),
               ),
               const SizedBox(width: 12),
               Expanded(
                 child: TAButtons.hotelManager(
-                  onPressed: () => Navigator.of(context).pushNamed('/partner/hotel/list-package'),
+                  onPressed: () => context.go('/partner/hotel/list-package'),
                   child: const Text('List your package'),
                 ),
               ),

@@ -8,6 +8,7 @@ import '../../../partner/shared/widgets/partner_flip_animation.dart';
 import '../../../../app/theme/design_tokens.dart';
 import '../../../shell/presentation/providers/open_drawer_provider.dart';
 import '../../../partner/shared/models/partner_role.dart';
+import 'package:tripavail_flutter/shared/widgets/buttons/ta_button.dart';
 
 class BecomePartnerPage extends ConsumerStatefulWidget {
   const BecomePartnerPage({super.key});
@@ -270,23 +271,7 @@ class _PartnerCard extends StatelessWidget {
                           const SizedBox(height: 24),
                           SizedBox(
                             width: double.infinity,
-                            height: 56,
-                            child: DecoratedBox(
-                              decoration: BoxDecoration(
-                                  gradient: LinearGradient(colors: [primaryColor, primaryColor.withValues(alpha: 0.8)]),
-                                borderRadius: BorderRadius.circular(16),
-                              ),
-                              child: Material(
-                                color: Colors.transparent,
-                                child: InkWell(
-                                  onTap: onTap,
-                                  borderRadius: BorderRadius.circular(16),
-                                  child: const Center(
-                                    child: Text('Get Started', style: TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.w600)),
-                                  ),
-                                ),
-                              ),
-                            ),
+                            child: _roleButton(buttonText, onTap),
                           ),
                         ],
                       ),
@@ -299,6 +284,19 @@ class _PartnerCard extends StatelessWidget {
         );
       },
     );
+  }
+
+  // Builds a role-specific CTA using the finalized TAButton color system.
+  Widget _roleButton(String label, VoidCallback onTap) {
+    final lower = title.toLowerCase();
+    if (lower.contains('hotel')) {
+      return TAButtons.hotelManager(onPressed: onTap, child: Text(label));
+    }
+    if (lower.contains('tour')) {
+      return TAButtons.tourOperator(onPressed: onTap, child: Text(label));
+    }
+    // Fallback to traveler style if no match (unlikely here)
+    return TAButtons.traveler(onPressed: onTap, child: Text(label));
   }
 }
 
