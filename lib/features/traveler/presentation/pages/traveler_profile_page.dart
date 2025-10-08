@@ -6,6 +6,7 @@ import '../../data/models/user_profile.dart';
 import '../../data/models/booking.dart';
 import '../providers/profile_providers.dart';
 import '../../../../app/theme/design_tokens.dart';
+import 'package:tripavail_flutter/shared/widgets/buttons/ta_button.dart';
 import '../../../partner/presentation/providers/partner_mode_provider.dart';
 
 class TravelerProfilePage extends ConsumerStatefulWidget {
@@ -117,7 +118,7 @@ class _TravelerProfilePageState extends ConsumerState<TravelerProfilePage>
           const SizedBox(height: 8),
           Text(error.toString(), style: Theme.of(context).textTheme.bodyMedium),
           const SizedBox(height: 16),
-          ElevatedButton(
+          TAButtons.traveler(
             onPressed: () => ref.invalidate(userProfileProvider),
             child: const Text('Retry'),
           ),
