@@ -26,7 +26,7 @@ dev_dependencies:
   freezed: ^3.2.3
   json_serializable: ^6.11.1
   custom_lint: ^0.8.1
-  riverpod_lint: ^3.0.1
+  riverpod_lint: ^3.0.2
 
 flutter:
   uses-material-design: true
