@@ -1,0 +1,17 @@
+# Auto-label rules by file path
+app:
+  - "lib/app/**"
+router:
+  - "lib/app/router/**"
+ui:
+  - "lib/**/presentation/**"
+providers:
+  - "lib/**/providers/**"
+partner:
+  - "lib/features/partner/**"
+traveler:
+  - "lib/features/traveler/**"
+assets:
+  - "assets/**"
+ci:
+  - ".github/workflows/**"
