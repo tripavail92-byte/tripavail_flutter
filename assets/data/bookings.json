@@ -1,0 +1,6 @@
+{
+  "bookings": [
+    {"id": 1, "type": "tour", "count": 18},
+    {"id": 2, "type": "hotel", "count": 24}
+  ]
+}

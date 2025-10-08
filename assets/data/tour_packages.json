@@ -1,0 +1,6 @@
+{
+  "packages": [
+    {"id": 1, "title": "Hunza Valley Adventure", "rating": 4.9, "bookings": 12},
+    {"id": 2, "title": "Skardu Lakes Discovery", "rating": 4.8, "bookings": 6}
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "hotels": [
+    {"id": 1, "name": "Karachi Grand Hotel", "occupancy": 0.76},
+    {"id": 2, "name": "Lahore Palace", "occupancy": 0.62}
+  ]
+}

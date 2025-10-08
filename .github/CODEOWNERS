@@ -1,0 +1,6 @@
+# Code owners for automated review requests
+# Set your GitHub handles or team slugs here.
+# Example: @your-org/mobile-team owns everything under /lib
+
+*       @tripavail92-byte
+lib/    @tripavail92-byte
