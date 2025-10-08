@@ -2,5 +2,13 @@
 # Set your GitHub handles or team slugs here.
 # Example: @your-org/mobile-team owns everything under /lib
 
-*       @tripavail92-byte
-lib/    @tripavail92-byte
+*                         @tripavail92-byte
+lib/                      @tripavail92-byte
+lib/app/                  @tripavail92-byte
+lib/app/router/           @tripavail92-byte
+lib/**/presentation/**    @tripavail92-byte
+lib/**/providers/**       @tripavail92-byte
+lib/features/partner/**   @tripavail92-byte
+lib/features/traveler/**  @tripavail92-byte
+assets/**                 @tripavail92-byte
+.github/**                @tripavail92-byte

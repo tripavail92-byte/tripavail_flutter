@@ -1,0 +1,31 @@
+name-template: "v$NEXT_PATCH_VERSION"
+change-template: '- $TITLE (#$NUMBER) @$AUTHOR'
+categories:
+  - title: "🚀 Features"
+    labels: [enhancement]
+  - title: "🐛 Fixes"
+    labels: [bug]
+  - title: "🧰 Maintenance"
+    labels: [dependencies, ci, chore]
+  - title: "🎨 UI"
+    labels: [ui]
+  - title: "🧩 App/Router/Providers"
+    labels: [app, router, providers]
+exclude-labels:
+  - skip-changelog
+template: |
+  ## What’s Changed
+
+  $CHANGES
+
+  ## Contributors
+  $CONTRIBUTORS
+
+version-resolver:
+  major:
+    labels: [major]
+  minor:
+    labels: [minor, enhancement]
+  patch:
+    labels: [patch, bug]
+  default: patch
